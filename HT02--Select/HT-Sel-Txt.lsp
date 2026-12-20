@@ -1,0 +1,10 @@
+;;只选文本
+(defun HT-Sel-Txt (/ ss)
+  (setvar "CMDECHO" 0)
+  (princ "--只选文本")
+  (if (setq ss (ssget '((0 . "TEXT,MTEXT"))))
+    (sssetfirst nil ss)
+  )
+  (setvar "CMDECHO" 1)
+  (princ)
+)

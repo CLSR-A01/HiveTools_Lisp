@@ -1,0 +1,10 @@
+;»Ö¸´µ½ÉÏÒ»Í¼²ã×´Ì¬
+(defun HT-LayP()
+  (setvar "cmdecho" 0)
+  (command "_.undo" "be")
+  (command "_.layerpmode" "on")
+  (command "_.layerp")
+  (command "_.undo" "e")
+  (setvar "cmdecho" 1)
+  (princ)
+)

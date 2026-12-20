@@ -1,0 +1,40 @@
+;;沿选择集中心整体顺时针旋转90度：
+(defun HT-XG-SS-RG (/ pt ss)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (setvar "osmode" htg_os)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+  (if (< (setq htg_os (getvar "osmode")) 16384)
+    (setvar "osmode" (+ htg_os 16384))
+  )
+
+  (setq ss (cadr (ssgetfirst)))
+  (if (null ss)
+    (progn
+      (princ "--选择集顺时针旋转90度")
+      (setq ss (ssget))
+    )
+  );如果有当前选择对象则直接执行后续函数功能
+  (if ss
+    (progn
+      (setq pt (HT-Convert-WCS->UCS (HT-Get-9pt-SS ss 5)))
+      (command "_.ROTATE" ss "" pt "-90")
+    )
+  )
+  (setq *error* htg-*error*-bak)
+  (setvar "osmode" htg_os)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+)

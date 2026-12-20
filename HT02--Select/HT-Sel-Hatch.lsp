@@ -1,0 +1,10 @@
+;;只选填充图案
+(defun HT-Sel-Hatch (/ ss)
+  (setvar "CMDECHO" 0)
+  (princ "--只选填充图案")
+  (if (setq ss (ssget '((0 . "HATCH"))))
+    (sssetfirst nil ss)
+  )
+  (setvar "CMDECHO" 1)
+  (princ)
+)

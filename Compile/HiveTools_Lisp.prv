@@ -1,0 +1,20 @@
+;;; Visual LISP 生成文件 [V1.0] HiveTools_Lisp saved to:[G:/02--SDK及相关资料/008--AutoLisp插件/3--1--HiveTools_Lisp_V1.0_Src/Compile] at:[12/19/26] 
+(PRV-DEF (:target . "HiveTools_Lisp.VLX")
+	 (:active-x . T)
+	 (:separate-namespace . T)
+	 (:protected . T)
+	 (:load-file-list
+	   (:lsp "HT00--Common.lsp")
+	   (:lsp "HT01--Display.lsp")
+	   (:lsp "HT02--Select.lsp")
+	   (:lsp "HT03--Create.lsp")
+	   (:lsp "HT04--Modify.lsp")
+	   (:lsp "HT05--Other.lsp")
+	   (:lsp "HT06--System.lsp")
+	 )
+	 (:require-file-list)
+	 (:ob-directory)
+	 (:tmp-directory)
+	 (:optimization . lsa)
+)
+;; EOF

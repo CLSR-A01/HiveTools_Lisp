@@ -1,0 +1,70 @@
+;;斜线阵列
+(defun HT-CJ-XXZL (/ htg_ar_num ename_lst last_ename new_ss num pt1 pt2 pt3 ss xx yy)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+
+  ;;--------------------------------------
+  (princ "\n--斜线阵列")
+  (setq htg_ar_num (read (HT-Regedit-ReadVar "ar_num")))
+  (setq ss (ssget))
+  (setq last_ename (entlast))
+  (if ss
+    (progn
+      (initget 1)
+      (setq pt1 (getpoint "\n指定基点:"))
+      (initget 1)
+      (setq pt2 (getpoint pt1))
+      (initget 6)
+      (if (and pt1 pt2)
+        nil
+        (quit)
+      )
+      (progn
+        (if (= htg_ar_num nil)
+          (setq htg_ar_num 2)
+        )
+        (princ "\n输入阵列数量<")(princ htg_ar_num)(princ ">:")  ;;显示默认值
+        (initget 6)
+        (setq num (getint))
+        (if (null num)
+          (setq num htg_ar_num)
+          (setq htg_ar_num num)
+        )
+        (HT-Regedit-WriteVar (list (list "ar_num" (vl-princ-to-string htg_ar_num))))
+      ) ;progn
+      (if num
+        nil
+        (quit)
+      )
+      (setq pt3 pt1)
+      (setq xx (- (car pt2) (car pt1)))
+      (setq yy (- (cadr pt2) (cadr pt1)))
+      (repeat (1- num)
+        (setq pt1 (list (+ (car pt1) xx) (+ (cadr pt1) yy)))
+        (command "_.copy" ss "" "none" pt3  "none" pt1)
+      )
+    )
+    (prompt "未选择对象！")
+  )
+  (setq ename_lst (HT-Get-EntAfterObjects last_ename))
+  (if ename_lst
+    (setq new_ss (HT-SS-Union ss (HT-List->SS ename_lst)))
+  )
+  (HT-Highlight-SelectionSet new_ss htg_doc)
+  (setq *error* htg-*error*-bak)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+)

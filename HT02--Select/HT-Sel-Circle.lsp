@@ -1,0 +1,10 @@
+;;只选文本
+(defun HT-Sel-Circle (/ ss)
+  (setvar "CMDECHO" 0)
+  (princ "--只选圆")
+  (if (setq ss (ssget '((0 . "CIRCLE"))))
+    (sssetfirst nil ss)
+  )
+  (setvar "CMDECHO" 1)
+  (princ)
+)

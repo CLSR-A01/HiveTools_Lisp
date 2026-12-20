@@ -1,0 +1,47 @@
+;;简单多边形倒圆角
+(defun HT-XG-PL-PLYJ (/ en i radius ss)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (setvar "osmode" htg_os)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+  (if (< (setq htg_os (getvar "osmode")) 16384)
+    (setvar "osmode" (+ htg_os 16384))
+  )
+
+  (princ "\n多边形批量圆角:")
+  ;;拾取捕捉点后再关闭
+  (if htg_radius
+    nil
+    (setq htg_radius 0)
+  )
+  (princ "\n请输入圆角的半径或直接量取<")(princ htg_radius)(princ ">:")
+  (setq radius (getdist))
+  (if (= radius nil)
+    nil
+    (setq htg_radius radius)
+  )
+  (princ "\n选择要倒角的对象：")
+  (setq ss (ssget '((0 . "LWPOLYLINE"))))
+  (setq i 0)
+  (while (setq en (ssname ss i))
+    (vl-cmdf "_.FILLET" "R" htg_radius)
+    (vl-cmdf "_.FILLET" "p" en)
+    (setq i (1+ i))
+  )
+  (setq *error* htg-*error*-bak)
+  (setvar "osmode" htg_os)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+);defun_end

@@ -1,0 +1,12 @@
+;;按给定长宽画矩形
+(defun HT-CJ-JX1 (/ len pt1 pt2 wid)
+  (command "_.undo" "be")
+  (princ "--按给定长宽画矩形")
+  (setq len (getdist "\n请输入矩形长度或直接量取："))
+  (setq wid (getdist "\n请输入矩形宽度或直接量取："))
+  (setq pt1 (getpoint "\n请指定矩形插入点："))
+  (setq pt2 (list (+ (car pt1) len) (+ (cadr pt1) wid)))
+  (command "_.rectang" pt1 pt2)
+  (command "_.undo" "e")
+  (princ)
+)

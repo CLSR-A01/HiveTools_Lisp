@@ -1,0 +1,38 @@
+;;两点画矩形
+(defun HT-CJ-JX2 (/ ang l p p1 p2 w w1)
+  (setvar "CMDECHO" 0)  ;;关闭回显
+  (if (= w1 nil)
+    (setq w1 100))
+  (princ "\n--两点画矩形--请输入矩形宽度或直接量取<")(princ w1)(princ ">:")
+  (initget 6)
+  (setq w (getdist))
+  (if (= w nil)
+    (setq w w1)
+    (setq w1 w))
+  (while (and
+           (setq p1 (getpoint "\n指定第一点："))
+           (setq p2 (getpoint p1 "\n指定第二点："))
+         )
+    (setq ang (angle p1 p2) l (distance p1 p2))
+    (entmake
+      (list
+        '(0 . "LWPOLYLINE")
+        '(100 . "AcDbEntity")
+        '(100 . "AcDbPolyline")
+        '(90 . 4)
+        '(70 . 1)
+        '(43 . 0.0)
+        '(38 . 0.0)
+        '(39 . 0.0)
+        (cons 10 (trans (setq p (polar p1 (+ ang (* 0.5 pi)) (* 0.5 w))) 1 0))
+        (cons 10 (trans (setq p (polar p ang l)) 1 0))
+        (cons 10 (trans (setq p (polar p (- ang (* 0.5 pi)) w)) 1 0))
+        (cons 10 (trans (setq p (polar p (+ pi ang) l)) 1 0))
+      )
+    )
+    (princ "\n**继续输入")
+  )
+  (setvar "CMDECHO" 1)
+  (princ)
+)
+

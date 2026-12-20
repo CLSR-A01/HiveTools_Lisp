@@ -1,0 +1,37 @@
+;;多段线反向
+(defun HT-XG-PL-REVERSE (/ lst ss)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (setvar "osmode" htg_os)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+  (if (< (setq htg_os (getvar "osmode")) 16384)
+    (setvar "osmode" (+ htg_os 16384))
+  )
+  ;;--------------------------------------
+  (princ "--多段线反向")
+  (setq ss (ssget '((0 . "LWPOLYLINE"))))
+  (if ss
+    (progn
+      (setq lst (HT-SS->List ss))
+      (mapcar 'HT-Pline-Reverse lst)
+    )
+    (prompt "\n未选择对象！")
+  )
+  ;;--------------------------------------
+  (setq *error* htg-*error*-bak)
+  (setvar "osmode" htg_os)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+)

@@ -1,0 +1,55 @@
+;;选择集旋正
+(defun HT-XG-SS-RFF(/ ang pt1 en_lst ent ss vt_lst)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (setvar "osmode" htg_os)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+  (if (< (setq htg_os (getvar "osmode")) 16384)
+    (setvar "osmode" (+ htg_os 16384))
+  )
+
+  (setq ss (cadr (ssgetfirst)))
+  (if (= ss nil)
+    (progn
+      (princ "--选择集旋正")
+      (setq ss (ssget))
+    )
+  );如果有当前选择对象则直接执行后续函数功能
+  (setq en_lst (HT-SS->List ss))
+  (setq en_lst (vl-remove-if-not '(lambda(x)
+                                    (= (cdr (assoc 0 (entget x))) "LWPOLYLINE")
+                                  )
+                 en_lst
+               )
+  );setq 过滤对象，只保留二维多段线
+  (setq ent (entget (nth 0 en_lst)))
+  (setq ent (vl-remove-if-not '(lambda(x)
+                                 (= (car x) 10)
+                               )
+              ent
+            )
+  );setq 取第一条多段线的顶点坐标 ，含10组码
+  (setq vt_lst (mapcar 'cdr ent))
+  (setq pt1 (car vt_lst))
+  (setq ang (angle pt1 (cadr vt_lst)))
+  (setq ang (HT-Math-RadtoAng ang))
+  (setq ang (- ang))
+  (command "_.ROTATE" ss "" pt1 ang)
+
+  (setq *error* htg-*error*-bak)
+  (setvar "osmode" htg_os)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+)

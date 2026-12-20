@@ -1,0 +1,110 @@
+<<★图层格式设置说明：					
+<<★本工作表所有单元格格式为文本格式(禁止改为其它数据格式)					
+<<★不是图层定义的数据行,请在行首第一个单元格内添加“<”英文字符，列表信息连续输入，中间不要留空行					
+<<★如果dwg中已存在要创建的图层，程序将按此表对图层名称以外的特性进行修改					
+<<★如果没有安装Excel，程序会通过Add_Layers.txt进行添加，对于手动追加的图层信息，其特性信息之间请不要用空格分隔符，而是用Tab制表符分隔					
+<<★本程序只认"Continuous"和"JIS_02_2.0"这两种线型					
+<<★					
+<名称>	颜色	线型	线宽（mm）	打印（Y\N）	说明
+<<★ HiveTools_Lisp必备图层★>>					
+ZMR_001	1	Continuous	-3	Y	
+ZMR_002	2	Continuous	-3	Y	
+ZMR_003	62	Continuous	-3	Y	
+ZMR_004	4	Continuous	-3	Y	
+ZMR_005	150	Continuous	-3	Y	
+ZMR_006	212	Continuous	-3	Y	
+ZMR_007	7	Continuous	-3	Y	
+ZMR_008	8	Continuous	-3	Y	
+ZMR_009	171	Continuous	-3	Y	
+ZMR_010	136	Continuous	-3	Y	
+ZMR_011	14	Continuous	-3	Y	
+ZMR_012	30	Continuous	-3	Y	
+ZMR_013	123	Continuous	-3	Y	
+ZMR_014	40	Continuous	-3	Y	
+ZMR_015	52	Continuous	-3	Y	
+ZMR_016	32	Continuous	-3	Y	
+ZMR_017	42	Continuous	-3	Y	
+ZMR_018	54	Continuous	-3	Y	
+ZMR_019	163	Continuous	-3	Y	
+ZMR_051	53	Continuous	-3	Y	
+ZMR_052	55	Continuous	-3	Y	
+ZMR_053	43	Continuous	-3	Y	
+ZMR_054	45	Continuous	-3	Y	
+ZMR_055	63	Continuous	-3	Y	
+ZMR_056	35	Continuous	-3	Y	
+ZMR_057	23	Continuous	-3	Y	
+ZMR_058	25	Continuous	-3	Y	
+ZMR_059	13	Continuous	-3	Y	
+ZMR_060	17	Continuous	-3	Y	
+ZMR_061	27	Continuous	-3	Y	
+ZMR_062	37	Continuous	-3	Y	
+ZMR_063	47	Continuous	-3	Y	
+ZMR_064	57	Continuous	-3	Y	
+ZMR_065	67	Continuous	-3	Y	
+ZMR_081	77	Continuous	-3	Y	
+ZMR_082	87	Continuous	-3	Y	
+ZMR_083	97	Continuous	-3	Y	
+ZMR_084	107	Continuous	-3	Y	
+ZMR_085	117	Continuous	-3	Y	
+ZMR_086	127	Continuous	-3	Y	
+ZMR_087	137	Continuous	-3	Y	
+ZMR_088	147	Continuous	-3	Y	
+ZMR_089	157	Continuous	-3	Y	
+ZMR_090	167	Continuous	-3	Y	
+ZMR_091	177	Continuous	-3	Y	
+ZMR_092	187	Continuous	-3	Y	
+ZMR_093	197	Continuous	-3	Y	
+ZMR_101辅助线	155	JIS_02_2.0	-3	Y	
+ZMR_102分格线	153	Continuous	-3	Y	
+ZMR_103分缝	103	Continuous	-3	Y	
+ZMR_104分缝	213	Continuous	-3	Y	
+ZMR_105分缝	243	Continuous	-3	Y	
+ZMR_106外贴边界线	9	Continuous	-3	Y	
+ZMR_107灯孔	155	Continuous	-3	Y	
+ZMR_108揭纸边界	122	Continuous	-3	Y	
+ZMR_109遮盖	141	Continuous	-3	Y	
+ZMR_110编号	245	Continuous	-3	Y	
+ZMR_111门洞	11	Continuous	-3	Y	
+ZMR_112窗洞	21	Continuous	-3	Y	
+ZMR_113镂空洞口	31	Continuous	-3	Y	
+ZMR_114压条	64	Continuous	-3	Y	
+ZMR_115飘窗	73	JIS_02_0.7	-3	Y	
+ZMR_116栏杆	44	Continuous	-3	Y	
+ZMR_117柱子	36	Continuous	-3	Y	
+ZMR_118横梁	165	Continuous	-3	Y	
+ZMR_119院墙	56	Continuous	-3	Y	
+ZMR_120连廊	161	Continuous	-3	Y	
+ZMR_121楼梯或台阶	183	Continuous	-3	Y	
+ZMR_122瓦面	135	Continuous	-3	Y	
+ZMR_123核心筒	66	Continuous	-3	Y	
+ZMR_124辅助看线	33	Continuous	-3	Y	
+ZMR_125底图	251	Continuous	-3	Y	
+ZMR_126切开线	151	JIS_02_0.7	-3	Y	
+ZMR_127修剪区域	134	Continuous	-3	Y	
+ZMR_128审核意见	211	Continuous	-3	Y	
+ZMR_129标注	106	Continuous	-3	Y	
+ZMR_201造型断面	41	Continuous	-3	Y	
+ZMR_202精雕范围	71	Continuous	-3	Y	
+ZMR_203临时料位轮廓线	181	Continuous	-3	Y	
+ZMR_204曲面雕刻线	200	Continuous	-3	Y	
+ZMR_205锥刀勾线	191	Continuous	-3	Y	
+ZMR_206投影勾线	126	Continuous	-3	Y	
+ZMR_301区域雕刻	112	Continuous	-3	Y	
+ZMR_302区域雕刻	132	Continuous	-3	Y	
+ZMR_303区域雕刻	154	Continuous	-3	Y	
+ZMR_304区域雕刻	202	Continuous	-3	Y	
+ZMR_305区域雕刻	95	Continuous	-3	Y	
+ZMR_306区域雕刻	225	Continuous	-3	Y	
+ZMR_307区域雕刻	195	Continuous	-3	Y	
+ZMR_308区域雕刻	135	Continuous	-3	Y	
+ZMR_309区域雕刻	224	Continuous	-3	Y	
+ZMR_401勾线	61	Continuous	-3	Y	
+ZMR_402勾线	11	Continuous	-3	Y	
+ZMR_403勾线	62	Continuous	-3	Y	
+ZMR_404勾线	143	Continuous	-3	Y	
+ZMR_405勾线	21	Continuous	-3	Y	
+ZMR_406勾线	83	Continuous	-3	Y	
+ZMR_407勾线	31	Continuous	-3	Y	
+ZMR_408勾线	161	Continuous	-3	Y	
+ZMR_409勾线	124	Continuous	-3	Y	
+<<★用户常用图层★>>	<<*****此行以上禁止修改*****>>

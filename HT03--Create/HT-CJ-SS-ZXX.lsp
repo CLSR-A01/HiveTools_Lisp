@@ -1,0 +1,50 @@
+;;选择集内各个对象的竖向中心线XLINE
+(defun HT-CJ-SS-ZXX (/ i p5 p8 pts s ss)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (setvar "osmode" htg_os)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+  (if (< (setq htg_os (getvar "osmode")) 16384)
+    (setvar "osmode" (+ htg_os 16384))
+  )
+
+  (princ "--选择集内各个对象的竖向中心线XLINE")
+  (setq ss (ssget)
+    i 0)
+  (if ss
+    (while (setq s (ssname ss i))
+      (progn
+        (setq
+          pts (HT-Get-9pt-Ent s '(5 8))
+          p5 (car pts)
+          p8 (cadr pts)
+        )
+        (if (equal p5 p8)
+          (progn
+            (setq p8 (list (car p8) (+ (cadr p8) 10)))
+            (vl-cmdf "_.xline" p5 p8 "")
+          )
+          (vl-cmdf "_.xline" p5 p8 "")
+        )
+      )
+      (setq i (1+ i))
+    );while
+    (print "未选择对象。")
+  );if
+  (setq *error* htg-*error*-bak)
+  (setvar "osmode" htg_os)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+)

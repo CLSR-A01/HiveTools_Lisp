@@ -1,0 +1,33 @@
+;;;;序号原地加1
+(defun HT-QT-TXT-XHJ(/ ent ents n num0 pt0 pt1 ss ssent text xh zf zf0 zfn)
+  (princ "\n选择起始序号")
+  (setq ents (entsel))
+  (setq ent (car ents))
+  (setq text (cdr (assoc 1 (entget ent))))
+
+  ;;;反转字符串
+  (setq n 1)
+  (setq zf (substr text n 1))
+  (repeat (- (strlen text) 1)
+    (setq n (1+ n))
+    (setq zfn (substr text n 1))
+    (setq zf (strcat zfn zf))
+  )
+
+  (setq num0 (atoi zf))
+  (setq num0 (atoi (substr text (- (strlen text) (strlen (itoa num0)) -1) (strlen (itoa num0)))))
+  (setq zf0 (substr text 1 (- (strlen text) (strlen (itoa num0)))))
+  (princ "\n选择文字,空格退出")
+  (setq ents (entsel))
+  (while ents
+    (setq num0 (1+ num0))
+    (setq ss (car ents))
+    (setq ssent (entget ss))
+    (setq xh (strcat zf0 (itoa num0)))
+    (setq ssent (subst (cons 1 xh) (assoc 1 ssent) ssent))
+    (entmod ssent)
+    (princ "\n选择文字,空格退出")
+    (setq ents (entsel))
+  )
+  (princ)
+)

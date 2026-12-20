@@ -1,0 +1,42 @@
+;;选择集内各个对象的竖向中线LINE
+(defun HT-CJ-SS-HXX (/ en i pt1 pt2 pts ss)
+  (vl-load-com)
+  (setq htg-*error*-bak *error*)
+  (defun *error* (msg)
+    (setq *error* htg-*error*-bak)
+    (setvar "osmode" htg_os)
+    (vla-endundomark htg_doc)
+    (setvar "nomutt" 0)
+    (setvar "cmdecho" 1)
+    (print msg)
+  )
+
+  (setvar "cmdecho" 0)
+  (if (null htg_doc)(setq htg_doc (vla-get-activedocument (vlax-get-acad-object))))
+  (vla-startundomark htg_doc)
+  (if (< (setq htg_os (getvar "osmode")) 16384)
+    (setvar "osmode" (+ htg_os 16384))
+  )
+  (princ "--选择集内各个对象的竖向中线LINE")
+  (setq
+    ss (ssget)
+    i 0
+  )
+  (while (setq en (ssname ss i))
+    (setq pts (HT-Get-9pt-Ent en '(2 8))
+      pt1 (car pts)
+      pt2 (cadr pts)
+    )
+    (command "_.line" pt1 pt2 "")
+    (setq i (1+ i))
+  )
+  (setq *error* htg-*error*-bak)
+  (setvar "osmode" htg_os)
+  (vla-endundomark htg_doc)
+  (setvar "nomutt" 0)
+  (setvar "cmdecho" 1)
+  (princ)
+)
+
+
+

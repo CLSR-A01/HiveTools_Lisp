@@ -1,0 +1,12 @@
+;;; Visual LISP 生成文件 [V1.0] load saved to:[G:/02--SDK及相关资料/008--AutoLisp插件/3--1--HiveTools_Lisp_V1.0_Src/Compile] at:[12/19/26] 
+(PRV-DEF (:target . "load.VLX")
+	 (:active-x . T)
+	 (:separate-namespace)
+	 (:protected . T)
+	 (:load-file-list (:lsp "HT08--Load.lsp"))
+	 (:require-file-list)
+	 (:ob-directory)
+	 (:tmp-directory)
+	 (:optimization . lsa)
+)
+;; EOF

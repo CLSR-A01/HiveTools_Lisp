@@ -1,0 +1,18 @@
+;删除斜直线
+(defun HT-QT-ERASE-EWW (/ en_dxf ename i obj pt3 pt4 ss2)
+  (print "--删除斜直线")
+  (setq SS2 (ssget '((0 . "line"))))
+  (setq i 0)
+  (repeat (sslength ss2)
+    (setq en_dxf (entget (setq ename (ssname ss2 i))))
+    (setq obj (vlax-ename->vla-object ename))
+    (setq pt3 (assoc 10 en_dxf))  ;返回值(10 2553.59 2968.31 0.0)
+    (setq pt4 (assoc 11 en_dxf))  ;返回值(11 2619.97 2968.31 0.0)
+    (if (or (= (cadr pt3)(cadr pt4))(= (caddr pt3)(caddr pt4)))
+      nil
+      (vla-Delete obj)
+    )
+    (setq i (1+ i))
+  )
+  (princ)
+)
